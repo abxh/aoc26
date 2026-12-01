@@ -1,0 +1,5 @@
+require {
+  github.com/diku-dk/monoidal 0.1.0 #b65d0c7e3cf19ec3e0249a9bb0fbe6c9e292da3a
+  github.com/diku-dk/segmented 0.5.3 #c96450f95a1e43e0906366a1dab45cb18220a643
+  github.com/diku-dk/sorts 0.7.3 #b2b6f8803d36650cdc08bcd68432005915bb8e57
+}
