@@ -9,6 +9,8 @@ def wheel : ['z' + 1]i64 =
                            with ['b'] = 4
                            with ['v'] = 5
 
+def wheel_alt = copy wheel with ['r'] = 6
+
 def part1 [n] (inp: [n]char) =
   let init = if inp[0] == 'r' then 6 else wheel[i64.u8 inp[0]]
   let f (a, b) =
@@ -19,8 +21,7 @@ def part1 [n] (inp: [n]char) =
   in init + (zip (take (n - 1) inp) (drop 1 inp) |> map f |> i64.sum)
 
 def part2 [n] (inp: [n]char) =
-  let wheel = (copy wheel) with ['r'] = 6
-  let sorted = radix_sort_by_key (.0) 3 i64.get_bit (map (\a -> (6 - wheel[i64.u8 a], a)) inp)
+  let sorted = radix_sort_by_key (.0) 3 i64.get_bit (map (\a -> (6 - wheel_alt[i64.u8 a], a)) inp)
   in sorted |> map (.1) |> part1
 
 entry main [n] (inp: [n]char) =
