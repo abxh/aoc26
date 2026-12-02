@@ -11,7 +11,7 @@ def day1 [n] (inp: [n]u32) =
   in (res |> reverse |> take 3 |> u32.product, res |> take 3 |> u32.product)
 
 def parse (inp: []char) =
-  let (get, ls) = lines.lines inp
+  let (get, ls) = lines (trim inp)
   in map (\l ->
             let x = atoi (get l)
             in assert (x >= 0) (u32.i32 x))
