@@ -4,14 +4,13 @@ def count_grid_rotated_squares_of_size_n [h] [w] (count_rotations: bool) (arr: [
   let n = assert (n > 1) n
   let o = (n - 1)
   let f (y: i64) (x: i64) =
-    loop s = 0
-    for i < (if count_rotations then o else 1) do
-      s
-      + i64.bool ((x + o) < w && (y + o) < h
-                  && arr[y, x + i]
-                  && arr[y + i, x + o]
-                  && arr[y + o, x + o - i]
-                  && arr[y + o - i, x])
+    let g i =
+      (x + o) < w && (y + o) < h
+      && arr[y, x + i]
+      && arr[y + i, x + o]
+      && arr[y + o, x + o - i]
+      && arr[y + o - i, x]
+    in tabulate (if count_rotations then o else 1) g |> map i64.bool |> i64.sum
   in tabulate_2d (h - o) (w - o) f |> flatten |> i64.sum
 
 def count_squares [n] f (arr: [n][n]bool) =
