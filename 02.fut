@@ -10,13 +10,12 @@ def wheel : ['z' + 1]i64 =
                            with ['v'] = 5
 
 def part1 [n] (inp: [n]char) =
-  let init = if n == 0 then 0 else wheel[i64.u8 inp[0]]
   let f (a, b) =
     let (i, j) = (wheel[i64.u8 a], wheel[i64.u8 b])
     in if j > i
        then j - i
        else 6 + j - i
-  in init + (zip (take (n - 1) inp) (drop 1 inp) |> map f |> i64.sum)
+  in zip (rotate (-1) inp with [0] = 'r') inp |> map f |> i64.sum
 
 def part2 [n] (inp: [n]char) =
   let sorted = radix_sort_by_key (.0) 3 i64.get_bit (map (\a -> (6 - wheel[i64.u8 a], a)) inp)
