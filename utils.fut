@@ -44,7 +44,7 @@ module lines
     let flags = if n <= 0 then flags_ else flags_ with [0] = true
     let szs = segmented_reduce (+) 0 flags (replicate n 1i64)
     let ofs = exscan (+) 0 szs
-    let szs' = map (\sz -> if s[sz - 1] == '\n' then sz - 1 else sz) szs
+    let szs' = map2 (\off sz -> if s[off + sz - 1] == '\n' then sz - 1 else sz) ofs szs
     in (getter, zip3 (map (const []) szs) ofs szs')
 }
 
