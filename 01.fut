@@ -13,7 +13,7 @@ def day1 [n] (inp: [n]u32) =
 def parse (inp: []char) =
   let (get, ls) = lines inp
   in map (\l ->
-            let x = atoi (#[trace] (get l))
+            let x = atoi (get l)
             in assert (x >= 0) (u32.i32 x))
          ls
 
