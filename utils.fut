@@ -28,8 +28,6 @@ def trim [n] (s: [n]u8) : []u8 =
     <| map2 (\i c -> if is_space c then -1 else i) (iota n) s
   in if start > end then [] else s[start:end + 1]
 
-def (&&&) f g = \x -> (f x, g x)
-
 def lines [n] (s: [n]char) =
   let getter = \(i, k) -> #[unsafe] s[i:i + k]
   let flags_ = map (\c -> c == '\n') (rotate (-1) s)
@@ -38,3 +36,5 @@ def lines [n] (s: [n]char) =
   let ofs = exscan (+) 0 szs
   let szs' = map2 (\off sz -> if s[off + sz - 1] == '\n' then sz - 1 else sz) ofs szs
   in (getter, zip2 ofs szs')
+
+def (&&&) f g = \x -> (f x, g x)
