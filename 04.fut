@@ -8,8 +8,8 @@ def count_min_ring' [n] [m] (s: [m]token) (inp: [n]token) : bool =
     match (a, b)
     case (#some c, #some c') -> if c == c' then #some c else #invalid
     case (#blank, #some c') -> #some c'
-    case (#blank, #blank) -> #blank
     case (#some c, #blank) -> #some c
+    case (#blank, #blank) -> #blank
     case (#invalid, _) -> #invalid
     case (_, #invalid) -> #invalid
   in ((map (map2 merge s) inp)) |> transpose |> map (reduce_comm merge #blank)
