@@ -24,28 +24,17 @@ def trim [n] (s: [n]u8) : []u8 =
     reduce i64.min n
     <| map2 (\i c -> if is_space c then n else i) (iota n) s
   let end =
-    reduce i64.max (-1) 
+    reduce i64.max (-1)
     <| map2 (\i c -> if is_space c then -1 else i) (iota n) s
   in if start > end then [] else s[start:end + 1]
 
 def (&&&) f g = \x -> (f x, g x)
 
-local
-module lines
-  : {
-      type line [p]
-      val lines [n] : [n]char -> ?[p].(line [p] -> ?[m].[m]char, ?[k].[k](line [p]))
-    } = {
-  type line [p] = ([p](), i64, i64)
-
-  def lines [n] (s: [n]char) =
-    let getter = \(_, i, k) -> #[unsafe] s[i:i + k]
-    let flags_ = map (\c -> c == '\n') (rotate (-1) s)
-    let flags = if n <= 0 then flags_ else flags_ with [0] = true
-    let szs = segmented_reduce (+) 0 flags (replicate n 1i64)
-    let ofs = exscan (+) 0 szs
-    let szs' = map2 (\off sz -> if s[off + sz - 1] == '\n' then sz - 1 else sz) ofs szs
-    in (getter, zip3 (map (const []) szs) ofs szs')
-}
-
-open lines
+def lines [n] (s: [n]char) =
+  let getter = \(i, k) -> #[unsafe] s[i:i + k]
+  let flags_ = map (\c -> c == '\n') (rotate (-1) s)
+  let flags = if n <= 0 then flags_ else flags_ with [0] = true
+  let szs = segmented_reduce (+) 0 flags (replicate n 1i64)
+  let ofs = exscan (+) 0 szs
+  let szs' = map2 (\off sz -> if s[off + sz - 1] == '\n' then sz - 1 else sz) ofs szs
+  in (getter, zip2 ofs szs')
