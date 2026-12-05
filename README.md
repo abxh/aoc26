@@ -1,5 +1,9 @@
 # aoc26
 
+![Tests](https://github.com/OWNER/aoc26/actions/workflows/test.yml/badge.svg)
+
+Advent of Code 2026 solutions in Futhark.
+
 ## Build steps
 
 First, ensure the library dependences are pulled:

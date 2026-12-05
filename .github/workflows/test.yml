@@ -1,0 +1,32 @@
+name: Futhark Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Futhark nightly
+        run: |
+          URL="https://futhark-lang.org/releases/futhark-nightly-linux-x86_64.tar.xz"
+
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL "$URL" -o /tmp/futhark.tar.xz
+          mkdir -p /tmp/futhark
+          tar -xJf /tmp/futhark.tar.xz -C /tmp/futhark
+
+          BINARY=$(find /tmp/futhark -type f -name futhark -executable -print -quit)
+          test -n "$BINARY"
+          install "$BINARY" "$HOME/.local/bin/futhark"
+
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          futhark --version
+
+      - name: Run tests
+        run: make test
