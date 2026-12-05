@@ -1,4 +1,4 @@
--- Day 2
+-- Day 2, counting pairwise distances around a ring
 
 -- ==
 -- entry: part1

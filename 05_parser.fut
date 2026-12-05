@@ -1,4 +1,4 @@
--- Day 5, monoid-based parsing
+-- Day 5, parsing input based on monoid combinators
 
 -- ==
 -- entry: test_parse

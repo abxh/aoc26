@@ -1,4 +1,4 @@
--- Day 3
+-- Day 3, counting grid squares using a stencil
 
 -- ==
 -- entry: part1

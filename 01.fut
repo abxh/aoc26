@@ -1,4 +1,4 @@
--- Day 1
+-- Day 1, sorting by frequency
 
 -- ==
 -- script input { io.loadbytes "inputs/01.example.in" }

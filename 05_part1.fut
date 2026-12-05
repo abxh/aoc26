@@ -1,4 +1,4 @@
--- Day 5
+-- Day 5, part1: sequential state machine simulation
 
 -- ==
 -- entry: main

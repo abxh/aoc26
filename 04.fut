@@ -1,4 +1,4 @@
--- Day 4
+-- Day 4, counting ring matches with custom merge (reduction) operator
 
 -- The clever idea here is padding the input with `?` so the test string length `m` divides input
 -- string length `n`, then checking matches between the test string against every `m`-sized chunk
