@@ -44,9 +44,9 @@ def compute_presses [n] (seq: [n]exp) =
       match ins
       case #append v -> [v] ++ s
       case #bksp -> if length s == 0 then [] else s[1:]
-      case #multiply v -> uint_to_digits 10 (digits_to_uint s * v)
-      case #divide v -> uint_to_digits 10 (digits_to_uint s / v)
-      case #oct -> (uint_to_digits 8 (digits_to_uint s))
+      case #multiply v -> digits_to_uint s * v |> uint_to_digits 10
+      case #divide v -> digits_to_uint s / v |> uint_to_digits 10
+      case #oct -> digits_to_uint s |> uint_to_digits 8
       case #substitute v r ->
         if length s == 0
         then if v == 0 then [r] else []
