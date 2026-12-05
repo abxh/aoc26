@@ -28,5 +28,8 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           futhark --version
 
+      - name: Sync Futhark dependencies
+        run: futhark pkg sync
+
       - name: Run tests
         run: make test
