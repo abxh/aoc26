@@ -32,14 +32,10 @@ def dedup_sort [n] (arr: [n]u64) : []u64 =
   in zip flags sorted |> filter (.0) |> map (.1)
 
 def digits_to_uint [n] (s: [n]u64) : u64 =
-  (loop (acc, pow) = (0, 1)
-   for i < n do
-     (acc + s[i] * pow, pow * 10)).0
+  (loop (acc, pow) = (0, 1) for i < n do (acc + s[i] * pow, pow * 10)).0
 
 def uint_to_digits (base: u64) (v: u64) =
-  (loop (s, rv) = ([], v)
-   while rv > 0 do
-     (s ++ [rv %% base], rv / base)).0
+  (loop (s, rv) = ([], v) while rv > 0 do (s ++ [rv %% base], rv / base)).0
 
 def compute_presses [n] (seq: [n]exp) =
   let s =
@@ -50,7 +46,7 @@ def compute_presses [n] (seq: [n]exp) =
       case #bksp -> if length s == 0 then [] else s[1:]
       case #multiply v -> uint_to_digits 10 (digits_to_uint s * v)
       case #divide v -> uint_to_digits 10 (digits_to_uint s / v)
-      case #oct -> uint_to_digits 10 (digits_to_uint (uint_to_digits 8 (digits_to_uint s)))
+      case #oct -> (uint_to_digits 8 (digits_to_uint s))
       case #substitute v r ->
         if length s == 0
         then if v == 0 then [r] else []
@@ -64,5 +60,5 @@ def part1 [n] (inp: [n]exp) =
   let vs = dedup_sort (s0 ++ s1 ++ s2)
   in u64.sum vs
 
-entry main [n] (inp: [n]char) =
+entry main [n] (inp: [n]char) : u64 =
   parse_exps inp |> part1
