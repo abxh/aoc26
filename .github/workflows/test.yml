@@ -1,4 +1,4 @@
-name: Futhark Tests
+name: tests
 
 on:
   push:
