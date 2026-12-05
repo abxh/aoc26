@@ -1,3 +1,11 @@
+-- Day 1
+
+-- ==
+-- script input { io.loadbytes "inputs/01.example.in" }
+-- output { 186276u32 193050u32 }
+-- script input { io.loadbytes "inputs/01.in" }
+-- output { 76923790u32 117046800u32 }
+
 import "utils"
 import "lib/github.com/diku-dk/sorts/radix_sort"
 import "lib/github.com/diku-dk/segmented/segmented"

@@ -1,6 +1,16 @@
+-- Day 3
+
+-- ==
+-- entry: part1
+-- script input { parse (io.loadbytes "inputs/03.in") } output { 270i64 }
+
+-- ==
+-- entry: part2
+-- script input { parse (io.loadbytes "inputs/03.in") } output { 821i64 }
+
 import "utils"
 
-def count_grid_rotated_squares_of_size_n [h] [w] (count_rotations: bool) (arr: [h][w]bool) (n: i64) =
+def count_rotated_grid_squares_of_size_n [h] [w] (count_rotations: bool) (arr: [h][w]bool) (n: i64) =
   let n = assert (n > 1) n
   let o = (n - 1)
   let f (y: i64) (x: i64) =
@@ -16,14 +26,175 @@ def count_grid_rotated_squares_of_size_n [h] [w] (count_rotations: bool) (arr: [
 def count_squares [n] f (arr: [n][n]bool) =
   i64.sum (map (f arr) (map (+ 2) (iota (n - 1))))
 
-def parse [n] (inp: [n]char) : [][]bool =
+entry parse [n] (inp: [n]char) : [][]bool =
   let count =
     reduce i64.min n
     <| map2 (\i c -> if c == '\n' then i else n) (iota n) inp
   let (get, ls) = lines inp
   in (map (\l -> map (== '#') (get l) |> sized count) ls) |> sized count
 
+entry part1 = count_rotated_grid_squares_of_size_n false |> count_squares
+
+entry part2 = count_rotated_grid_squares_of_size_n true |> count_squares
+
 entry main [n] (inp: [n]char) =
-  parse inp
-  |> (count_squares (count_grid_rotated_squares_of_size_n false)
-      &&& count_squares (count_grid_rotated_squares_of_size_n true))
+  parse inp |> (part1 &&& part2)
+
+-- ==
+-- entry: part1
+-- script input { parse (
+-- "#...#\n" ++
+-- ".....\n" ++
+-- ".....\n" ++
+-- ".....\n" ++
+-- "#...#\n")
+-- }
+-- output { 1i64 }
+-- script input { parse (
+-- ".#..#\n" ++
+-- ".....\n" ++
+-- ".....\n" ++
+-- ".#..#\n" ++
+-- ".....\n")
+-- }
+-- output { 1i64 }
+-- script input { parse (
+-- ".....\n" ++
+-- ".....\n" ++
+-- ".##..\n" ++
+-- ".##..\n" ++
+-- ".....\n")
+-- }
+-- output { 1i64 }
+-- script input { parse (
+-- "#.###\n" ++
+-- ".##.#\n" ++
+-- "##.##\n" ++
+-- ".#.#.\n" ++
+-- ".##.#\n")
+-- }
+-- output { 1i64 }
+-- script input { parse (
+-- "#..#\n" ++
+-- ".##.\n" ++
+-- ".##.\n" ++
+-- "#..#\n")
+-- }
+-- output { 2i64 }
+-- script input { parse (
+-- "#...#\n" ++
+-- ".....\n" ++
+-- "..#.#\n" ++
+-- ".....\n" ++
+-- "#.#.#\n")
+-- }
+-- output { 2i64 }
+-- script input { parse (
+-- "#...#..\n" ++
+-- ".......\n" ++
+-- "..#...#\n" ++
+-- ".......\n" ++
+-- "#...#..\n" ++
+-- ".......\n" ++
+-- "..#...#\n")
+-- }
+-- output { 2i64 }
+-- script input { parse (
+-- ".##..\n" ++
+-- ".##.#\n" ++
+-- ".....\n" ++
+-- "#.##.\n" ++
+-- "..##.\n")
+-- }
+-- output { 2i64 }
+-- script input { parse (
+-- "#.#.#\n" ++
+-- ".....\n" ++
+-- "#.#.#\n" ++
+-- ".....\n" ++
+-- "#.#.#\n")
+-- }
+-- output { 5i64 }
+-- script input { parse (
+-- "#####\n" ++
+-- "#####\n" ++
+-- "#####\n" ++
+-- "#####\n" ++
+-- "#####\n")
+-- }
+-- output { 30i64 }
+
+-- ==
+-- entry: part2
+-- script input { parse (
+-- "#...#\n" ++
+-- ".....\n" ++
+-- ".....\n" ++
+-- ".....\n" ++
+-- "#...#\n")
+-- }
+-- output { 1i64 }
+-- script input { parse (
+-- ".#...\n" ++
+-- "....#\n" ++
+-- ".....\n" ++
+-- "#....\n" ++
+-- "...#.\n")
+-- }
+-- output { 1i64 }
+-- script input { parse (
+-- "..#..\n" ++
+-- ".....\n" ++
+-- "#...#\n" ++
+-- ".....\n" ++
+-- "..#..\n")
+-- }
+-- output { 1i64 }
+-- script input { parse (
+-- "....#..\n" ++
+-- ".......\n" ++
+-- "#......\n" ++
+-- ".......\n" ++
+-- "......#\n" ++
+-- ".......\n" ++
+-- "..#....\n")
+-- }
+-- output { 1i64 }
+-- script input { parse (
+-- "#..#..#\n" ++
+-- ".......\n" ++
+-- ".......\n" ++
+-- "#..#..#\n" ++
+-- ".......\n" ++
+-- ".......\n" ++
+-- "#..#..#\n")
+-- }
+-- output { 6i64 }
+-- script input { parse (
+-- "..#....\n" ++
+-- "....#..\n" ++
+-- ".#....#\n" ++
+-- "...#...\n" ++
+-- "#....#.\n" ++
+-- "..#....\n" ++
+-- "....#..\n")
+-- }
+-- output { 6i64 }
+-- script input { parse (
+-- "#.###\n" ++
+-- ".##.#\n" ++
+-- "##.##\n" ++
+-- ".#.#.\n" ++
+-- ".##.#\n")
+-- }
+-- output { 5i64 }
+-- script input { parse (
+-- "#######\n" ++
+-- "#######\n" ++
+-- "#######\n" ++
+-- "#######\n" ++
+-- "#######\n" ++
+-- "#######\n" ++
+-- "#######\n")
+-- }
+-- output { 196i64 }
