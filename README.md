@@ -1,6 +1,6 @@
 # aoc26
 
-![Tests](https://github.com/OWNER/aoc26/actions/workflows/test.yml/badge.svg)
+![Tests](https://github.com/abxh/aoc26/actions/workflows/test.yml/badge.svg)
 
 Advent of Code 2026 solutions in Futhark.
 
