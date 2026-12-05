@@ -41,4 +41,4 @@ entry part2 [n] (inp: [n]char) =
   in sorted |> map (.1) |> part1
 
 entry main [n] (inp: [n]char) =
-  (trim inp).1 |> (part1 &&& part2)
+  trim inp |> (part1 &&& part2)

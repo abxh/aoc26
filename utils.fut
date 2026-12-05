@@ -5,9 +5,9 @@ type string [n] = [n]char
 
 def (&&&) f g = \x -> (f x, g x)
 
-def dtoi (c: u8) : i32 = i32.u8 c - '0'
+def dtoi (c: char) : i32 = i32.u8 c - '0'
 
-def is_digit (c: u8) = c >= '0' && c <= '9'
+def is_digit (c: char) = c >= '0' && c <= '9'
 
 def atoi [n] (s: string [n]) : i32 =
   let (sign, s) = if n > 0 && s[0] == '-' then (-1, drop 1 s) else (1, s)
@@ -18,17 +18,17 @@ def atoi [n] (s: string [n]) : i32 =
           then (acc * 10 + dtoi s[i], i + 1)
           else (acc, n)).0
 
-def is_space (c: u8) : bool =
+def is_space (c: char) : bool =
   c == ' ' || c == '\t' || c == '\n' || c == '\r'
 
-def trim [n] (s: [n]u8) : (i64, []u8) =
+def trim [n] (s: [n]char) : []char =
   let start =
     reduce i64.min n
     <| map2 (\i c -> if is_space c then n else i) (iota n) s
   let end =
     reduce i64.max (-1)
     <| map2 (\i c -> if is_space c then -1 else i) (iota n) s
-  in if start > end then (0, []) else (start, s[start:end + 1])
+  in if start > end then [] else s[start:end + 1]
 
 def lines (s: []char) =
   let getter = \(i, k) -> #[unsafe] s[i:i + k]
