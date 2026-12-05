@@ -3,6 +3,8 @@ import "lib/github.com/diku-dk/segmented/segmented"
 type char = u8
 type string [n] = [n]char
 
+def (&&&) f g = \x -> (f x, g x)
+
 def dtoi (c: u8) : i32 = i32.u8 c - '0'
 
 def is_digit (c: u8) = c >= '0' && c <= '9'
@@ -19,22 +21,36 @@ def atoi [n] (s: string [n]) : i32 =
 def is_space (c: u8) : bool =
   c == ' ' || c == '\t' || c == '\n' || c == '\r'
 
-def trim [n] (s: [n]u8) : []u8 =
+def trim [n] (s: [n]u8) : (i64, []u8) =
   let start =
     reduce i64.min n
     <| map2 (\i c -> if is_space c then n else i) (iota n) s
   let end =
     reduce i64.max (-1)
     <| map2 (\i c -> if is_space c then -1 else i) (iota n) s
-  in if start > end then [] else s[start:end + 1]
+  in if start > end then (0, []) else (start, s[start:end + 1])
 
-def lines [n] (s: [n]char) =
+def lines (s: []char) =
   let getter = \(i, k) -> #[unsafe] s[i:i + k]
-  let flags_ = map (\c -> c == '\n') (rotate (-1) s)
-  let flags = if n <= 0 then flags_ else flags_ with [0] = true
-  let szs = segmented_reduce (+) 0 flags (replicate n 1i64)
+  let flags_ = map (== '\n') (rotate (-1) s)
+  let flags = if length s <= 0 then flags_ else flags_ with [0] = true
+  let szs = segmented_reduce (+) 0 flags (map (const 1i64) s)
   let ofs = exscan (+) 0 szs
   let szs' = map2 (\off sz -> if s[off + sz - 1] == '\n' then sz - 1 else sz) ofs szs
   in (getter, zip2 ofs szs')
 
-def (&&&) f g = \x -> (f x, g x)
+def words (s: []char) =
+  let getter = \(i, k) -> #[unsafe] s[i:i + k]
+  let flags_ = map is_space (rotate (-1) s)
+  let flags = if length s == 0 then flags_ else flags_ with [0] = true
+  let szs = segmented_reduce (+) 0 flags (map (const 1i64) s)
+  let ofs = exscan (+) 0 szs
+  let (ofs, szs) =
+    zip ofs szs
+    |> filter (\(start, _) -> !is_space s[start])
+    |> map (\(off, sz) ->
+              let sgm_end = off + sz - 1
+              in if is_space s[sgm_end] then (off, sz - 1) else (off, sz))
+    |> filter (\(_, sz) -> sz > 0)
+    |> unzip
+  in (getter, zip2 ofs szs)
