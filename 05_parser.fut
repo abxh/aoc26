@@ -19,7 +19,7 @@ import "lib/github.com/diku-dk/monoidal/monoidal"
 -- exps ::= exp
 --        | exp " " exps
 
-module num = u32
+module num = u64
 
 type exp =
     #append num.t
