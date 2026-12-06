@@ -1,5 +1,5 @@
 -- Day 5, part1: sequential state machine simulation
---        part2: bfs over state machine transitions, stopping when unique result is obtained or result > 9999
+--        part2: dfs over state machine transitions, stopping when unique result is obtained or result > 9999
 
 -- ==
 -- entry: main
@@ -66,7 +66,7 @@ def LIM = 10000i64
 def apply_button (state: u64) (button: exp) : u64 =
   compute_presses (uint_to_digits 10 state) [button]
 
-def bfs [n] (initial: u64) (visited: *[LIM]bool) (nodes: [n]exp) : ([LIM]bool, []u64) =
+def dfs [n] (initial: u64) (visited: *[LIM]bool) (nodes: [n]exp) : ([LIM]bool, []u64) =
   let (visited, _, results) =
     loop (visited, queue, results) = (visited, [initial], [])
     while length queue > 0 do
@@ -80,7 +80,7 @@ def bfs [n] (initial: u64) (visited: *[LIM]bool) (nodes: [n]exp) : ([LIM]bool, [
   in (visited, results)
 
 def part2 [n] (nodes: [n]exp) =
-  (bfs 0 (replicate LIM false) nodes).0
+  (dfs 0 (replicate LIM false) nodes).0
   |> zip (iota LIM)
   |> filter (.1)
   |> map (.0)
