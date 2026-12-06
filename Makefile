@@ -17,5 +17,5 @@ test:
 
 clean:
 	rm -f *.c *.actual *.expected
-	rm -f utils 01 02 03 04 05 05_parser
+	rm -f utils 01 02 03 04 05 05_parser 06
 	rm -rf data

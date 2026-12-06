@@ -54,3 +54,12 @@ def words (s: []char) =
     |> filter (\(_, sz) -> sz > 0)
     |> unzip
   in (getter, zip2 ofs szs)
+
+def split (pred: u8 -> bool) (s: []u8) =
+  let getter = \(i, k) -> #[unsafe] s[i:i + k]
+  let positions = filter (\i -> pred s[i]) (indices s)
+  let m = length positions + 1
+  let ofs = map (\j -> if j == 0 then 0 else positions[j - 1] + 1) (iota m)
+  let ends = map (\j -> if j == m - 1 then length s else positions[j]) (iota m)
+  let szs = map2 (-) ends ofs
+  in (getter, zip2 ofs szs)
