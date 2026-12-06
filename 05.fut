@@ -54,9 +54,6 @@ def compute_presses [n] (initial: []u64) (seq: [n]exp) =
         else #[sequential] map (\v' -> if v == v' then r else v') s
   in digits_to_uint s
 
-def apply_button (state: u64) (button: exp): u64 =
-  compute_presses (uint_to_digits 10 state) [button]
-
 def part1 [n] (inp: [n]exp) =
   let s0 = map (map (\i -> inp[i])) (combination_idxs 1 n) |> map (compute_presses [])
   let s1 = map (map (\i -> inp[i])) (combination_idxs 2 n) |> map (compute_presses [])
@@ -65,6 +62,9 @@ def part1 [n] (inp: [n]exp) =
   in u64.sum vs
 
 def LIM = 10000i64
+
+def apply_button (state: u64) (button: exp) : u64 =
+  compute_presses (uint_to_digits 10 state) [button]
 
 def bfs [n] (initial: u64) (visited: *[LIM]bool) (nodes: [n]exp) : ([LIM]bool, []u64) =
   let (visited, _, results) =
