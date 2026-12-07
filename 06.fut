@@ -120,8 +120,10 @@ entry part2 [n] (inp: [](i64, [n]bool)) =
     && t[1, 2] - t[1, 0] == y2 - y0
   let matches = map valid transformed
   let t = transformed[head (filter (\i -> matches[i]) (indices transformed))]
-  in ( t[0, 3] + x0 - t[0, 0]
-     , t[1, 3] + y0 - t[1, 0]
+  let (anchor_x, anchor_y) = (t[0, 0], t[1, 0])
+  let (target_x, target_y) = (t[0, 3], t[1, 3])
+  in ( target_x + x0 - anchor_x
+     , target_y + y0 - anchor_y
      )
 
 def parse (inp: []char) : [](i64, []bool) =
