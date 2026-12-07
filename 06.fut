@@ -110,15 +110,18 @@ entry part2 [n] (inp: [](i64, [n]bool)) =
     , [ys[1], ys[2], ys[3], ys[2026]]
     ]
   let transformed = map (\M -> matmul M coords) transform_matrices
+  let (x0, y0) = (47i64, 30i64)
+  let (x1, y1) = (29i64, 59i64)
+  let (x2, y2) = (56i64, 35i64)
   let valid (t: [2][4]i64) =
-    t[0, 1] - t[0, 0] == -18
-    && t[1, 1] - t[1, 0] == 29
-    && t[0, 2] - t[0, 0] == 9
-    && t[1, 2] - t[1, 0] == 5
+    t[0, 1] - t[0, 0] == x1 - x0
+    && t[1, 1] - t[1, 0] == y1 - y0
+    && t[0, 2] - t[0, 0] == x2 - x0
+    && t[1, 2] - t[1, 0] == y2 - y0
   let matches = map valid transformed
   let t = transformed[head (filter (\i -> matches[i]) (indices transformed))]
-  in ( t[0, 3] + 47 - t[0, 0]
-     , t[1, 3] + 30 - t[1, 0]
+  in ( t[0, 3] + x0 - t[0, 0]
+     , t[1, 3] + y0 - t[1, 0]
      )
 
 def parse (inp: []char) : [](i64, []bool) =
