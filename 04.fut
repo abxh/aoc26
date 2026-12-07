@@ -68,12 +68,12 @@ def check_ring [m] [n] (s: [m]char) (inp: [n]char) : bool =
 
 entry part1 (inp: []char) : i64 =
   let (get, ls) = lines inp
-  let f s c = c == length s || check_ring s[:c] s
+  let f s c = c == length s || check_ring (replicate c '?') s
   in map (\l -> iterate_until (f (get l)) (+ 1) 1) ls |> i64.sum
 
 entry part2 (inp: []char) : i64 =
   let s = filter (!= '\n') inp
-  let f s c = c == length s || check_ring s[:c] s
+  let f s c = c == length s || check_ring (replicate c '?') s
   in iterate_until (f s) (+ 1) 1
 
 entry main [n] (inp: [n]char) : (i64, i64) =
