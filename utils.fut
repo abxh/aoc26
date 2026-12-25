@@ -63,3 +63,8 @@ def split (pred: u8 -> bool) (s: []u8) =
   let ends = map (\j -> if j == m - 1 then length s else positions[j]) (iota m)
   let szs = map2 (-) ends ofs
   in (getter, zip2 ofs szs)
+
+def streq [n] [m] (s1: [n]char) (s2: [m]char) =
+  if n != m
+  then false
+  else and <| map2 (==) s1 (take n s2)
