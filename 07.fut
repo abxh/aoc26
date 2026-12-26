@@ -130,7 +130,7 @@ def day7 (name: []u8) (inp: []u8) : (i64, i64) =
                      in (mat, rhs, pivots, rank + 1)
                 else (mat, rhs, pivots, rank)
         else (mat, rhs, pivots, rank)
-    -- retrieve back-substition:
+    -- back-substition:
     let vals = replicate n 0i64
     let (vals, known) =
       loop (vals, known) = (vals, replicate n false)
