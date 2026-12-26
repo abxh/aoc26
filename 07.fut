@@ -1,5 +1,7 @@
 -- Day 7, sequential constraint solving
 
+-- note: part1 can be solved through recursion. part2 really sucks, and simultaneous equations need to be solved.
+
 -- ==
 -- entry: test_part1
 -- script input {
@@ -64,7 +66,7 @@ def find_name_index [n] (names: [n]u32) (name: u32) : i64 =
 
 def unique_u32 [n] (xs: [n]u32) : []u32 =
   let keep = map2 (\i x -> i == 0 || x != xs[i - 1]) (iota n) xs
-  in zip keep xs |> filter (\(k, _) -> k) |> map (\(_, x) -> x)
+  in zip keep xs |> filter (.0) |> map (.1)
 
 def day7 (name: []u8) (inp: []u8) : (i64, i64) =
   let exps = parse inp
@@ -74,6 +76,7 @@ def day7 (name: []u8) (inp: []u8) : (i64, i64) =
   let pos_of n = find_name_index names n
   let eq_cols = eqs |> map (\(n, c) -> (pos_of n, c))
   let solve_coordinate (coord: i64) =
+    -- create dense equation matrix:
     let m = length cons
     let n = length names
     let mat =
@@ -88,6 +91,7 @@ def day7 (name: []u8) (inp: []u8) : (i64, i64) =
             in line with [col] = f64.i64 coeff
         in mat with [row] = line
     let rhs = map (\c -> f64.i64 (if coord == 0 then c.0 else c.1)) cons
+    -- perform forward gaussian elimination:
     let (mat, rhs, pivots, rank) =
       loop (mat, rhs, pivots, rank) = (mat, rhs, replicate n (-1), 0)
       for k < n do
@@ -126,6 +130,7 @@ def day7 (name: []u8) (inp: []u8) : (i64, i64) =
                      in (mat, rhs, pivots, rank + 1)
                 else (mat, rhs, pivots, rank)
         else (mat, rhs, pivots, rank)
+    -- retrieve back-substition:
     let vals = replicate n 0i64
     let (vals, known) =
       loop (vals, known) = (vals, replicate n false)
@@ -140,9 +145,7 @@ def day7 (name: []u8) (inp: []u8) : (i64, i64) =
                     then sum + mat[i, j] * f64.i64 vals[j]
                     else sum
                 let value = i64.f64 ((rhs[i] - sum_known) / mat[i, k])
-                in ( vals with [k] = value
-                   , known with [k] = true
-                   )
+                in (vals with [k] = value, known with [k] = true)
            else (vals, known)
     in (vals, known)
   let (xs, xknown) = solve_coordinate 0
